@@ -1,0 +1,12 @@
+# Chaves e credenciais (NUNCA subir para o GitHub)
+.env
+credentials.json
+Credenciais.json
+token_*.json
+
+# Arquivos temporários do Python e áudios
+__pycache__/
+*.pyc
+audio_*.ogg
+venv/
+.venv/
