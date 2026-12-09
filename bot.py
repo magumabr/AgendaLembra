@@ -12,6 +12,17 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Pode me mandar um texto ou áudio dizendo o que quer agendar ou consultar na sua agenda!"
     )
 
+async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    conectado = os.path.exists("token_default.json")
+    estado_google = "🟢 Conectado ao Google Agenda" if conectado else "🔴 Desconectado (rode conectar_google.py)"
+    await update.message.reply_text(
+        f"📊 *Status do AgendaLembra*\n\n"
+        f"🤖 Agente IA: 🟢 Online (Gemini API)\n"
+        f"📅 Calendário: {estado_google}\n"
+        f"🎙️ Suporte a Áudio: 🟢 Ativo",
+        parse_mode="Markdown"
+    )
+
 async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     texto = update.message.text
@@ -43,6 +54,7 @@ async def handle_voice(update: Update, context: ContextTypes.DEFAULT_TYPE):
 if __name__ == '__main__':
     app = ApplicationBuilder().token(os.getenv("TELEGRAM_TOKEN")).build()
     app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("status", status))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
     app.add_handler(MessageHandler(filters.VOICE, handle_voice))
     
